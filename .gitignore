@@ -1,8 +1,8 @@
 # Maven y resultados de compilación
 target/
-out/
-build/
-bin/
+/out/
+/build/
+/bin/
 *.class
 *.jar
 *.war
