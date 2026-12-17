@@ -1,0 +1,29 @@
+# Maven y resultados de compilación
+target/
+out/
+build/
+bin/
+*.class
+*.jar
+*.war
+*.zip
+*.exe
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Datos locales generados al ejecutar (bases de datos y logs)
+data/
+*.db
+*.db-journal
+*.log
+*.tmp
+
+# Sistema operativo
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
