@@ -3,10 +3,6 @@ package software.ulpgc.chess.backend.domain.model;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Estado completo de una posición de ajedrez (lo mismo que guarda una cadena FEN).
- * Es un valor inmutable: las reglas producen posiciones nuevas en lugar de modificar esta.
- */
 public record Position(Board board, Color sideToMove, CastlingRights castlingRights,
                        Square enPassantTarget, int halfmoveClock, int fullmoveNumber) {
 
@@ -38,7 +34,6 @@ public record Position(Board board, Color sideToMove, CastlingRights castlingRig
         return Optional.ofNullable(enPassantTarget);
     }
 
-    /** Lo que cuenta para la regla de repetición: todo salvo los contadores. */
     public Key repetitionKey() {
         return new Key(board, sideToMove, castlingRights, enPassantTarget);
     }

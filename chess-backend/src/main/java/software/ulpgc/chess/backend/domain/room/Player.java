@@ -5,10 +5,6 @@ import software.ulpgc.chess.backend.domain.model.Color;
 
 import java.util.Objects;
 
-/**
- * Usuario que juega en una sala. No hay cuentas: el nombre identifica al jugador dentro de la sala
- * (sin distinguir mayúsculas) y el color se asigna al crear o unirse.
- */
 public record Player(String name, Color color) {
     public static final int MAX_NAME_LENGTH = 20;
 

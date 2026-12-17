@@ -12,11 +12,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 
 import java.util.Optional;
 
-/**
- * Calcula la posición que resulta de un movimiento, sin comprobar si es legal (eso lo hace ChessRules).
- * Aquí viven los efectos secundarios: torre del enroque, peón capturado al paso, pieza promocionada,
- * derechos de enroque, casilla al paso y contadores.
- */
 public final class MoveExecutor {
 
     public Position apply(Position position, Move move) {
@@ -43,7 +38,6 @@ public final class MoveExecutor {
                 position.fullmoveNumber() + (mover == Color.BLACK ? 1 : 0));
     }
 
-    /** Pieza que se captura con el movimiento, incluido el peón capturado al paso. */
     public Optional<Piece> capturedPiece(Position position, Move move) {
         Optional<Piece> moving = position.board().pieceAt(move.from());
         if (moving.isPresent() && isEnPassant(position, moving.get(), move)) {
@@ -66,7 +60,6 @@ public final class MoveExecutor {
         return Square.at(move.from().file(), (move.from().rank() + move.to().rank()) / 2);
     }
 
-    /** Mover el rey anula ambos enroques; mover o perder una torre anula el enroque de su lado. */
     private CastlingRights updatedRights(CastlingRights rights, Piece piece, Move move) {
         CastlingRights result = piece.is(PieceType.KING) ? rights.revokeAll(piece.color()) : rights;
         for (Color color : Color.values()) {

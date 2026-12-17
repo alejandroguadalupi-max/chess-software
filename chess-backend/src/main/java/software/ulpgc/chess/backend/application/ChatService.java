@@ -10,7 +10,6 @@ import software.ulpgc.chess.backend.domain.room.RoomCode;
 import java.time.Clock;
 import java.util.Objects;
 
-/** Caso de uso del chat de sala. */
 public final class ChatService implements RoomChatUseCase {
     private final RoomRepository rooms;
     private final RoomEventPublisher events;

@@ -7,10 +7,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 
-/**
- * Serializa las operaciones sobre una misma sala (leer, modificar y guardar) para que dos
- * peticiones simultáneas no se pisen. Salas distintas se procesan en paralelo.
- */
 public final class RoomLocks {
     private final Map<RoomCode, ReentrantLock> locks = new ConcurrentHashMap<>();
 

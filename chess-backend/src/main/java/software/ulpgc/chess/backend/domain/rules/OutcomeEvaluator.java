@@ -10,10 +10,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * Decide si una posición termina la partida. Se aplican las reglas automáticas de FIDE
- * (75 movimientos y quíntuple repetición), que no requieren que un jugador reclame tablas.
- */
 public final class OutcomeEvaluator {
     static final int SEVENTY_FIVE_MOVES_IN_PLIES = 150;
     static final int FIVEFOLD = 5;
@@ -36,10 +32,6 @@ public final class OutcomeEvaluator {
         return Optional.empty();
     }
 
-    /**
-     * Rey contra rey, rey y una pieza menor contra rey, o solo alfiles que van todos por casillas
-     * del mismo color: ningún bando puede dar mate.
-     */
     boolean hasInsufficientMaterial(Board board) {
         int minorPieces = 0;
         boolean onlyBishops = true;

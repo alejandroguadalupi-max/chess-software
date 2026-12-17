@@ -6,7 +6,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 
 import java.util.List;
 
-/** Piezas que saltan una sola vez en cada dirección: caballo y rey (sin enroque). */
 final class StepMoves implements PieceMoves {
     private final int[][] offsets;
 

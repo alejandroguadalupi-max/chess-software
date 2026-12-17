@@ -6,10 +6,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Intención de mover una pieza de una casilla a otra. La promoción solo se indica cuando un peón
- * llega a la última fila. Que el movimiento sea legal lo deciden las reglas, no esta clase.
- */
 public record Move(Square from, Square to, PieceType promotion) {
 
     public Move {
@@ -31,7 +27,6 @@ public record Move(Square from, Square to, PieceType promotion) {
         return of(Square.parse(from), Square.parse(to));
     }
 
-    /** Crea un movimiento a partir de texto recibido del exterior (p. ej. "e7", "e8", "Q"). */
     public static Move parse(String from, String to, String promotion) {
         return new Move(Square.parse(from), Square.parse(to), parsePromotion(promotion));
     }
@@ -44,7 +39,6 @@ public record Move(Square from, Square to, PieceType promotion) {
         return Optional.ofNullable(promotion);
     }
 
-    /** Notación UCI: "e2e4", "e7e8q". */
     public String uci() {
         return from.name() + to.name() + (promotion == null ? "" : String.valueOf(promotion.symbol()));
     }

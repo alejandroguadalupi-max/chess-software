@@ -10,10 +10,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 
 import java.util.List;
 
-/**
- * Enroque: se conserva el derecho, la torre sigue en su sitio, el camino está libre,
- * el rey no está en jaque y no atraviesa ni termina en una casilla atacada.
- */
 final class CastlingMoves implements PieceMoves {
     private final AttackDetector attacks;
 

@@ -3,7 +3,6 @@ package software.ulpgc.chess.backend.domain.model;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Resultado de una partida terminada: ganador (vacío si es tablas) y motivo. */
 public record Outcome(Color winner, Reason reason) {
 
     public enum Reason {

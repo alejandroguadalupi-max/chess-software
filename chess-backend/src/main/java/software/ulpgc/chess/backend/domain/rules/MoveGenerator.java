@@ -10,10 +10,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Reparte la generación de movimientos entre las estrategias de cada tipo de pieza.
- * Añadir una variante (otra pieza u otra regla) no obliga a modificar esta clase (OCP).
- */
 public final class MoveGenerator {
     private final Map<PieceType, List<PieceMoves>> strategies;
 

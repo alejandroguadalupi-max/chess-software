@@ -2,7 +2,6 @@ package software.ulpgc.chess.backend.application.port.out;
 
 import java.util.Objects;
 
-/** Aviso de que algo cambió en una sala. Lleva lo justo: qué sala y qué ocurrió. */
 public record RoomEvent(String roomCode, Type type) {
 
     public enum Type {

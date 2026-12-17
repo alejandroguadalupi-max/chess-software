@@ -13,7 +13,6 @@ import java.time.Clock;
 import java.util.List;
 import java.util.Objects;
 
-/** Casos de uso de salas. Todas sus dependencias llegan por el constructor (inyección de dependencias). */
 public final class RoomService implements ManageRoomsUseCase {
     private static final int MAX_CODE_ATTEMPTS = 20;
 

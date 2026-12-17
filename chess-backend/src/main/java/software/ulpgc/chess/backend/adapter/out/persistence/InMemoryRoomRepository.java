@@ -11,11 +11,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Adaptador de persistencia en memoria. Guarda copias (instantáneas), no las salas vivas, para
- * comportarse como una base de datos real: lo que no se guarda con save() no queda registrado.
- * Se usa en las pruebas y para arrancar el backend sin disco (CHESS_STORAGE=memory).
- */
 public final class InMemoryRoomRepository implements RoomRepository {
     private final Map<RoomCode, RoomSnapshot> snapshots = new ConcurrentHashMap<>();
 

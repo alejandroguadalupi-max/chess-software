@@ -1,6 +1,5 @@
 package software.ulpgc.chess.backend.domain.model;
 
-/** Derechos de enroque que aún se conservan (no dice si el enroque es posible ahora mismo). */
 public record CastlingRights(boolean whiteKingSide, boolean whiteQueenSide,
                              boolean blackKingSide, boolean blackQueenSide) {
 

@@ -13,7 +13,6 @@ import java.time.Clock;
 import java.util.List;
 import java.util.Objects;
 
-/** Casos de uso de la partida: registrar jugadas, consultar ayudas y abandonar. */
 public final class GameService implements PlayGameUseCase {
     private final RoomRepository rooms;
     private final RoomEventPublisher events;

@@ -1,6 +1,5 @@
 package software.ulpgc.chess.backend.domain.model;
 
-/** Bando de una pieza o de un jugador. Conoce su geometría: fila inicial y sentido de avance. */
 public enum Color {
     WHITE('w', 0, 1),
     BLACK('b', 7, -1);
@@ -19,12 +18,10 @@ public enum Color {
         return this == WHITE ? BLACK : WHITE;
     }
 
-    /** Fila (0-7) en la que empiezan las piezas mayores de este bando. */
     public int backRank() {
         return backRank;
     }
 
-    /** +1 si avanza hacia filas mayores (blancas), -1 en caso contrario (negras). */
     public int forward() {
         return forward;
     }

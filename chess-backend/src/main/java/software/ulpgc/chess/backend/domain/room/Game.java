@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Partida: posición actual, historial de jugadas y resultado. No sabe nada de salas ni de usuarios. */
 public final class Game {
     private final ChessRules rules;
     private final OutcomeEvaluator outcomes;
@@ -67,7 +66,6 @@ public final class Game {
         outcome = Outcome.win(loser.opposite(), Outcome.Reason.RESIGNATION);
     }
 
-    /** Destinos legales desde una casilla; vacío si la partida terminó. */
     public List<Move> legalMovesFrom(Square from) {
         return isOver() ? List.of() : rules.legalMovesFrom(position, from);
     }
@@ -100,7 +98,6 @@ public final class Game {
         if (isOver()) throw new GameOverException();
     }
 
-    /** Si un peón llega a la última fila sin indicar pieza, se promociona a dama (decisión documentada). */
     private Move withDefaultPromotion(Piece piece, Move move) {
         boolean reachesLastRank = piece.is(PieceType.PAWN) && move.to().rank() == piece.color().promotionRank();
         if (!reachesLastRank && move.promotion() != null) {

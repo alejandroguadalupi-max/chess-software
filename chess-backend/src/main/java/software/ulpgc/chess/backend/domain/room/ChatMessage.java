@@ -5,7 +5,6 @@ import software.ulpgc.chess.backend.domain.exception.InvalidInputException;
 import java.time.Instant;
 import java.util.Objects;
 
-/** Mensaje del chat de una sala. Pueden escribir jugadores y espectadores. */
 public record ChatMessage(String author, String text, Instant sentAt) {
     public static final int MAX_LENGTH = 280;
 

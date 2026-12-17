@@ -6,10 +6,6 @@ import software.ulpgc.chess.backend.domain.room.RoomCode;
 import java.security.SecureRandom;
 import java.util.random.RandomGenerator;
 
-/**
- * Códigos de seis caracteres fáciles de dictar: sin 0/O ni 1/I/L, que se confunden al leerlos.
- * Con 31^6 (unos 887 millones) combinaciones, adivinar el código de una sala privada no es práctico.
- */
 public final class RandomRoomCodeGenerator implements RoomCodeGenerator {
     private static final String ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     private static final int LENGTH = 6;

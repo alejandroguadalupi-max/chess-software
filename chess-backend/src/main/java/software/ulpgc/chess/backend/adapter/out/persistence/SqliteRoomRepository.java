@@ -27,14 +27,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Adaptador de persistencia con SQLite. Es la única clase que conoce SQL; hacia dentro solo
- * entrega objetos de dominio (nunca un ResultSet).
- *
- * <p>Tablas: {@code rooms} (una fila por sala, con estado y resultado para poder consultarlos con SQL),
- * {@code moves} (historial, solo se añaden filas) y {@code chat_messages}. Todas las escrituras
- * de una sala se hacen en una única transacción.</p>
- */
 public final class SqliteRoomRepository implements RoomRepository {
     private static final String[] SCHEMA = {
             """
@@ -161,7 +153,6 @@ public final class SqliteRoomRepository implements RoomRepository {
         }
     }
 
-    /** El historial es de solo añadir: las jugadas ya registradas no se reescriben. */
     private void appendNewMoves(Connection connection, Room room) throws SQLException {
         int stored;
         try (PreparedStatement count = connection.prepareStatement("SELECT COUNT(*) FROM moves WHERE room_code = ?")) {

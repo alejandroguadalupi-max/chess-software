@@ -6,10 +6,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * Casilla del tablero. Columna (file) y fila (rank) van de 0 a 7, de modo que a1 = (0, 0) y h8 = (7, 7).
- * Las 64 instancias se crean una sola vez.
- */
 public record Square(int file, int rank) {
     private static final Square[] ALL = new Square[64];
 
@@ -32,7 +28,6 @@ public record Square(int file, int rank) {
         return ALL[rank * 8 + file];
     }
 
-    /** Convierte notación algebraica ("e4") en una casilla. */
     public static Square parse(String name) {
         if (!isValidName(name)) {
             throw new InvalidInputException("Casilla no válida: '" + name + "'. Usa notación algebraica, de a1 a h8.");
@@ -49,7 +44,6 @@ public record Square(int file, int rank) {
         return List.of(ALL);
     }
 
-    /** Casilla desplazada, o vacío si el desplazamiento se sale del tablero. */
     public Optional<Square> offset(int fileDelta, int rankDelta) {
         int newFile = file + fileDelta;
         int newRank = rank + rankDelta;
@@ -60,7 +54,6 @@ public record Square(int file, int rank) {
         return rank * 8 + file;
     }
 
-    /** a1 es oscura; lo usamos para saber si dos alfiles van por casillas del mismo color. */
     public boolean isLight() {
         return (file + rank) % 2 == 1;
     }

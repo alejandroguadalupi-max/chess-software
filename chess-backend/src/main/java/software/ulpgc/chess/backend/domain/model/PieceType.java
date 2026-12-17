@@ -2,7 +2,6 @@ package software.ulpgc.chess.backend.domain.model;
 
 import java.util.Optional;
 
-/** Tipos de pieza con su símbolo en notación inglesa (la que usan FEN y UCI). */
 public enum PieceType {
     PAWN('p'),
     KNIGHT('n'),
@@ -21,7 +20,6 @@ public enum PieceType {
         return symbol;
     }
 
-    /** Un peón solo puede convertirse en dama, torre, alfil o caballo. */
     public boolean isPromotionChoice() {
         return this == QUEEN || this == ROOK || this == BISHOP || this == KNIGHT;
     }

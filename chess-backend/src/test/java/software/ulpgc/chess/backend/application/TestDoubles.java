@@ -14,7 +14,6 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 
-/** Dobles de prueba de los puertos de salida: sustituyen a los adaptadores reales sin tocar los casos de uso. */
 final class TestDoubles {
     static final Instant NOW = Instant.parse("2026-12-01T10:00:00Z");
 
@@ -25,13 +24,11 @@ final class TestDoubles {
         return Clock.fixed(NOW, ZoneOffset.UTC);
     }
 
-    /** Devuelve los códigos indicados, en orden. */
     static RoomCodeGenerator codes(String... values) {
         Deque<String> queue = new ArrayDeque<>(Arrays.asList(values));
         return () -> RoomCode.of(queue.removeFirst());
     }
 
-    /** Guarda los eventos publicados para poder comprobarlos. */
     static final class RecordingPublisher implements RoomEventPublisher {
         final List<RoomEvent> events = new ArrayList<>();
 

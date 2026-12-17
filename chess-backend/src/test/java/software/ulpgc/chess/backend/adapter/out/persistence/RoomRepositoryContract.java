@@ -16,10 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Contrato que debe cumplir cualquier adaptador de RoomRepository. Las dos implementaciones ejecutan
- * exactamente las mismas pruebas: son intercambiables (principio de sustitución de Liskov).
- */
 abstract class RoomRepositoryContract {
     static final Instant T0 = Instant.parse("2026-12-01T10:00:00Z");
 

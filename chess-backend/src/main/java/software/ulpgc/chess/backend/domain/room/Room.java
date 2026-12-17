@@ -18,10 +18,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * Raíz del agregado: una sala con dos puestos de jugador, su partida y su chat.
- * Toda regla que relaciona usuarios con la partida (turnos, quién puede mover o abandonar) vive aquí.
- */
 public final class Room {
     public static final int MAX_CHAT_MESSAGES = 200;
 
@@ -41,7 +37,6 @@ public final class Room {
         this.game = game;
     }
 
-    /** Quien crea la sala juega con blancas. */
     public static Room open(RoomCode code, String creatorName, Visibility visibility, Instant createdAt) {
         return new Room(code, visibility, createdAt, new Player(creatorName, Color.WHITE), new Game());
     }
@@ -62,7 +57,6 @@ public final class Room {
         return game.play(player.name(), move, playedAt);
     }
 
-    /** Ayuda para la interfaz: si no es tu turno no hay destinos, pero no es un error. */
     public List<Move> legalMovesFor(String playerName, Square from) {
         Player player = participant(playerName);
         ensureStarted();
@@ -134,7 +128,6 @@ public final class Room {
                 black == null ? null : black.name(), played, resignedBy, chat);
     }
 
-    /** Reconstruye la sala reproduciendo sus jugadas con las mismas reglas con las que se jugaron. */
     public static Room restore(RoomSnapshot snapshot) {
         try {
             Room room = open(snapshot.code(), snapshot.whitePlayer(), snapshot.visibility(), snapshot.createdAt());

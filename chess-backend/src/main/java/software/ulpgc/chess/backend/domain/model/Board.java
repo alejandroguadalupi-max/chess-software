@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Disposición inmutable de las piezas. Solo responde "qué hay en cada casilla"; no conoce reglas. */
 public final class Board {
     private final Piece[] squares;
 
@@ -49,7 +48,6 @@ public final class Board {
         return result;
     }
 
-    /** Piezas ordenadas por casilla (a1, b1, ... h8). */
     public Map<Square, Piece> pieces() {
         Map<Square, Piece> result = new LinkedHashMap<>();
         for (Square square : Square.all()) {
@@ -92,7 +90,6 @@ public final class Board {
         return text.toString();
     }
 
-    /** Construcción paso a paso de un tablero nuevo sin modificar el original. */
     public static final class Builder {
         private final Piece[] squares;
 

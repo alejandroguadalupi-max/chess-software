@@ -8,7 +8,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 
 import java.util.List;
 
-/** Avance simple y doble, capturas en diagonal, captura al paso y promoción. */
 final class PawnMoves implements PieceMoves {
     private static final List<PieceType> PROMOTIONS =
             List.of(PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT);

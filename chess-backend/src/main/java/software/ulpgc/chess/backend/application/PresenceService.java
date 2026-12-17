@@ -13,11 +13,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-/**
- * Presencia en tiempo real. Es un estado efímero (no se persiste): cuenta las conexiones abiertas
- * de cada usuario en cada sala, porque una misma persona puede tener varias ventanas abiertas.
- * Los métodos están sincronizados: el estado es pequeño y las operaciones son instantáneas.
- */
 public final class PresenceService implements RoomPresenceUseCase {
     private static final String ANONYMOUS = "";
 

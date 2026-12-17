@@ -8,10 +8,6 @@ import software.ulpgc.chess.backend.domain.model.Square;
 
 import java.util.Optional;
 
-/**
- * Responde si una casilla está atacada por un bando. Se mira "hacia fuera" desde la casilla objetivo,
- * buscando la pieza que podría atacarla en cada dirección, en lugar de recorrer todas las piezas.
- */
 public final class AttackDetector {
 
     public boolean isAttacked(Board board, Square target, Color attacker) {
@@ -39,7 +35,6 @@ public final class AttackDetector {
         return false;
     }
 
-    /** Una dama ataca como un alfil y como una torre, por eso se comprueba en ambas líneas. */
     private boolean attackedAlong(Board board, Square target, Color attacker, int[][] directions, PieceType slider) {
         for (int[] direction : directions) {
             Optional<Square> current = target.offset(direction[0], direction[1]);

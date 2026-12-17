@@ -7,10 +7,6 @@ import software.ulpgc.chess.backend.domain.model.PieceType;
 
 import java.util.Locale;
 
-/**
- * Notación algebraica larga para el historial: "e2-e4", "Ng1-f3", "e5xd6", "O-O", "e7-e8=Q+".
- * Es más sencilla que la notación corta (no necesita resolver ambigüedades) y sigue siendo legible.
- */
 public final class LongAlgebraicNotation {
     private LongAlgebraicNotation() {
     }

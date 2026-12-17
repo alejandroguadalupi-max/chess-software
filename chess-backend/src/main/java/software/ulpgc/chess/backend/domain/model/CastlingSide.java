@@ -4,10 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Los dos enroques descritos por datos (columnas), no por casillas fijas: así el mismo código
- * sirve para blancas y negras y no aparecen literales como "h1" o "a8" repartidos por las reglas.
- */
 public enum CastlingSide {
     KING_SIDE(7, 6, 5),
     QUEEN_SIDE(0, 2, 3);
@@ -40,7 +36,6 @@ public enum CastlingSide {
         return Square.at(rookTargetFile, color.backRank());
     }
 
-    /** Casillas entre rey y torre: deben estar vacías. */
     public List<Square> squaresBetween(Color color) {
         List<Square> result = new ArrayList<>();
         int from = Math.min(KING_FILE, rookFile) + 1;
@@ -49,7 +44,6 @@ public enum CastlingSide {
         return result;
     }
 
-    /** Casillas que cruza el rey (sin contar la de salida): no pueden estar atacadas. */
     public List<Square> kingPath(Color color) {
         List<Square> result = new ArrayList<>();
         int step = Integer.signum(kingTargetFile - KING_FILE);
@@ -59,7 +53,6 @@ public enum CastlingSide {
         return result;
     }
 
-    /** Un movimiento de rey de dos columnas desde su casilla inicial es un enroque. */
     public static Optional<CastlingSide> of(Piece piece, Move move) {
         if (!piece.is(PieceType.KING) || Math.abs(move.to().file() - move.from().file()) != 2) {
             return Optional.empty();

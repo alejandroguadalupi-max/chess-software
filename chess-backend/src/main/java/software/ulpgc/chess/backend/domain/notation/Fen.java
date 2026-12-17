@@ -8,10 +8,6 @@ import software.ulpgc.chess.backend.domain.model.PieceType;
 import software.ulpgc.chess.backend.domain.model.Position;
 import software.ulpgc.chess.backend.domain.model.Square;
 
-/**
- * Lectura y escritura de posiciones en notación FEN (Forsyth-Edwards). Se usa para registrar
- * la posición tras cada jugada, en las pruebas y en el contrato con el frontend.
- */
 public final class Fen {
     public static final String START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -42,7 +38,6 @@ public final class Fen {
                 + ' ' + position.fullmoveNumber();
     }
 
-    /** Primer campo de FEN: las piezas, de la fila 8 a la 1. */
     public static String placement(Board board) {
         StringBuilder text = new StringBuilder();
         for (int rank = 7; rank >= 0; rank--) {

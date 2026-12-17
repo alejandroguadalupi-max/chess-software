@@ -9,11 +9,6 @@ import software.ulpgc.chess.backend.domain.notation.Fen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * "Perft" cuenta todas las partidas posibles hasta una profundidad y compara con valores de referencia
- * publicados (Chess Programming Wiki). Si una sola regla falla (enroque, al paso, promoción, clavadas...),
- * el recuento no coincide. Es la red de seguridad que permitió refactorizar el generador sin miedo.
- */
 class PerftTest {
     private final ChessRules rules = ChessRules.standard();
     private final MoveExecutor executor = new MoveExecutor();

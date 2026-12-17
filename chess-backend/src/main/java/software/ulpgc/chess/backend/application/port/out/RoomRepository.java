@@ -6,7 +6,6 @@ import software.ulpgc.chess.backend.domain.room.RoomCode;
 import java.util.List;
 import java.util.Optional;
 
-/** Puerto de salida de persistencia. La aplicación no sabe si detrás hay SQLite, memoria u otra cosa. */
 public interface RoomRepository {
 
     void save(Room room);
@@ -15,6 +14,5 @@ public interface RoomRepository {
 
     boolean exists(RoomCode code);
 
-    /** Todas las salas, de la más reciente a la más antigua. */
     List<Room> findAll();
 }

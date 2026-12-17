@@ -19,10 +19,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Casos de uso probados con el repositorio en memoria y dobles de prueba: ni SQLite ni HTTP
- * son necesarios para verificar la lógica de la aplicación.
- */
 class ApplicationServicesTest {
     private InMemoryRoomRepository repository;
     private TestDoubles.RecordingPublisher events;

@@ -3,7 +3,6 @@ package software.ulpgc.chess.backend.domain.model;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Pieza concreta: tipo + bando. Las 12 combinaciones posibles se reutilizan (no se crean copias). */
 public record Piece(Color color, PieceType type) {
     private static final Piece[][] ALL = new Piece[Color.values().length][PieceType.values().length];
 
@@ -24,7 +23,6 @@ public record Piece(Color color, PieceType type) {
         return ALL[color.ordinal()][type.ordinal()];
     }
 
-    /** Símbolo FEN: mayúscula para blancas, minúscula para negras. */
     public static Optional<Piece> fromSymbol(char symbol) {
         Color color = Character.isUpperCase(symbol) ? Color.WHITE : Color.BLACK;
         return PieceType.fromSymbol(symbol).map(type -> of(color, type));
