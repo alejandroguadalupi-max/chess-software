@@ -12,6 +12,7 @@
 
     <modules>
         <module>chess-backend</module>
+        <module>chess-frontend</module>
     </modules>
 
     <properties>
